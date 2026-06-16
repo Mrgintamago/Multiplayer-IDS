@@ -1,0 +1,82 @@
+{
+  "layer": 3,
+  "model": "LightGBM",
+  "features": [
+    "flow_dur_us",
+    "fwd_bytes",
+    "bwd_bytes",
+    "fwd_pkts",
+    "bwd_pkts",
+    "src_ttl",
+    "dst_ttl",
+    "sload",
+    "dload",
+    "state_enc",
+    "ct_dst_sport_ltm",
+    "ct_srv_dst",
+    "src"
+  ],
+  "n_train": 1044744,
+  "n_test": 255915,
+  "accuracy": 0.9535,
+  "precision": 0.993969,
+  "recall": 0.952625,
+  "f1": 0.972858,
+  "auc": 0.99419,
+  "train_time_s": 3.7503,
+  "test_time_s": 0.249826,
+  "latency_ms_per_sample": 0.000976,
+  "throughput_samples_s": 1024373.37,
+  "confusion_matrix": [
+    [
+      30747,
+      1294
+    ],
+    [
+      10606,
+      213268
+    ]
+  ],
+  "top10_features": [
+    [
+      "fwd_bytes",
+      1076
+    ],
+    [
+      "bwd_bytes",
+      537
+    ],
+    [
+      "flow_dur_us",
+      471
+    ],
+    [
+      "ct_srv_dst",
+      445
+    ],
+    [
+      "fwd_pkts",
+      413
+    ],
+    [
+      "sload",
+      344
+    ],
+    [
+      "dload",
+      302
+    ],
+    [
+      "src_ttl",
+      245
+    ],
+    [
+      "state_enc",
+      235
+    ],
+    [
+      "bwd_pkts",
+      192
+    ]
+  ]
+}

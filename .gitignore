@@ -1,0 +1,29 @@
+# Raw datasets — too large for git (600MB–700MB each)
+data/raw/cicids2017/
+data/raw/unsw_nb15/
+
+# Credentials — never commit these
+kaggle.json
+
+# Runtime files
+alerts.jsonl
+scripts/test_results.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDF (reference paper — copyright)
+*.pdf

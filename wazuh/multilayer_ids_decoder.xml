@@ -1,0 +1,22 @@
+<!-- Multi-layer IDS decoder
+     Matches JSON alert lines written by AlertWriter in ensemble.py.
+
+     Alert format (one JSON per line):
+     {"timestamp":"...", "verdict":"ATTACK", "confidence":0.92,
+      "layers":["L2"], "src_ip":"...", "dst_ip":"...",
+      "dst_port":80, "proto":"6", "flow_dur_us":12345.0}
+
+     Parent decoder anchors on the timestamp key present in every alert.
+     Child decoder invokes the built-in JSON_Decoder plugin which maps
+     all JSON keys directly as named fields (no data. prefix needed in rules).
+-->
+
+<decoder name="multilayer-ids">
+  <prematch>{"timestamp":</prematch>
+</decoder>
+
+<decoder name="multilayer-ids">
+  <parent>multilayer-ids</parent>
+  <use_own_name>true</use_own_name>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

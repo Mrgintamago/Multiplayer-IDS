@@ -1,0 +1,46 @@
+<!-- Multi-layer IDS rules
+     Rule ID range: 100001–100010 (local custom range)
+     All rules require decoded_as multilayer-ids.
+
+     Severity ladder:
+       100500  level 10  — any ATTACK verdict (base rule)
+       100501  level 11  — high-confidence single-layer (conf >= 0.90)
+       100502  level 12  — L1 fast-path fired (immediate packet-level threat)
+       100503  level 14  — multi-layer confirmation (2+ layers agree)
+-->
+
+<group name="multilayer_ids,">
+
+  <!-- Base: any ATTACK verdict from the IDS -->
+  <rule id="100500" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="verdict">ATTACK</field>
+    <description>Multi-layer IDS: attack detected - $(src_ip) -> $(dst_ip):$(dst_port)</description>
+    <group>attack,</group>
+  </rule>
+
+  <!-- High confidence: single layer >= 0.90 -->
+  <rule id="100501" level="11">
+    <if_sid>100500</if_sid>
+    <field name="confidence">0\.9</field>
+    <description>Multi-layer IDS: high-confidence attack (conf=$(confidence)) - $(src_ip) -> $(dst_ip):$(dst_port)</description>
+    <group>attack,high_confidence,</group>
+  </rule>
+
+  <!-- L1 fast-path: packet-level DT fired immediately (no flow wait) -->
+  <rule id="100502" level="12">
+    <if_sid>100500</if_sid>
+    <field name="layers">"L1"</field>
+    <description>Multi-layer IDS: L1 packet classifier fired - $(src_ip) -> $(dst_ip):$(dst_port)</description>
+    <group>attack,l1_detection,</group>
+  </rule>
+
+  <!-- Multi-layer: 2 or more layers agreed (layers array contains a comma) -->
+  <rule id="100503" level="14">
+    <if_sid>100500</if_sid>
+    <field name="layers">,</field>
+    <description>Multi-layer IDS: corroborated attack (layers=$(layers)) - $(src_ip) -> $(dst_ip):$(dst_port)</description>
+    <group>attack,corroborated,</group>
+  </rule>
+
+</group>

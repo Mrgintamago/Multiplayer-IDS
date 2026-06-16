@@ -1,0 +1,85 @@
+{
+  "layer": 2,
+  "model": "LightGBM",
+  "features": [
+    "dst_port",
+    "flow_dur_us",
+    "fwd_pkts",
+    "fwd_bytes",
+    "bwd_pkts",
+    "bwd_bytes",
+    "pkt_len_min",
+    "pkt_len_avg",
+    "flow_bytes_s",
+    "psh_flag",
+    "ack_flag",
+    "fin_flag",
+    "init_win_fwd",
+    "active_mean",
+    "protocol_enc",
+    "src"
+  ],
+  "n_train": 950039,
+  "n_test": 407160,
+  "accuracy": 0.982177,
+  "precision": 0.986074,
+  "recall": 0.984813,
+  "f1": 0.985443,
+  "auc": 0.998892,
+  "train_time_s": 6.9524,
+  "test_time_s": 0.684406,
+  "latency_ms_per_sample": 0.001681,
+  "throughput_samples_s": 594909.69,
+  "confusion_matrix": [
+    [
+      154275,
+      3469
+    ],
+    [
+      3788,
+      245628
+    ]
+  ],
+  "top10_features": [
+    [
+      "fwd_bytes",
+      1718
+    ],
+    [
+      "flow_dur_us",
+      1356
+    ],
+    [
+      "flow_bytes_s",
+      1272
+    ],
+    [
+      "pkt_len_min",
+      1263
+    ],
+    [
+      "bwd_bytes",
+      1254
+    ],
+    [
+      "dst_port",
+      1228
+    ],
+    [
+      "fwd_pkts",
+      1204
+    ],
+    [
+      "pkt_len_avg",
+      1159
+    ],
+    [
+      "init_win_fwd",
+      754
+    ],
+    [
+      "protocol_enc",
+      493
+    ]
+  ]
+}

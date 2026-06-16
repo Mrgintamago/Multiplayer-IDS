@@ -1,0 +1,11 @@
+<!-- Add this block inside the <ossec_config> section of
+     /var/ossec/etc/ossec.conf on the Ubuntu VM.
+
+     Place it alongside the existing <localfile> blocks (e.g. near the
+     syslog or auth.log entries). Do NOT replace the entire file.
+-->
+
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/multilayer_ids/alerts.jsonl</location>
+</localfile>
